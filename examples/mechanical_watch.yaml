@@ -1,0 +1,136 @@
+schema: engiforge.task.v0
+id: T1-WATCH
+tier: 1
+title: Automatic mechanical wristwatch
+status: example-spec
+version: 0.1
+license: CC-BY-4.0
+
+brief: |
+  Design a complete automatic mechanical wristwatch with three hands and a
+  date display. The watch is a consumer product, not a limited-edition art
+  object. Produce an engineering package covering movement, case, dial, hands,
+  crystal, crown, seals, and bracelet interface. This is an example task, not a
+  released benchmark item.
+
+mission:
+  - Keep time to a stated daily tolerance without a battery.
+  - Run for at least 40 hours from a full wind on the wrist.
+  - Survive normal wear, water exposure, and magnetic fields for a five-year service interval.
+
+requirements:
+  functional:
+    - Hours, minutes, seconds, and date; automatic winding with manual winding allowed.
+    - Power reserve of at least 40 hours when fully wound.
+    - Water resistance to 10 bar (100 m) per a declared public test method.
+    - Date correction with a clear detent and no binding at the date change.
+  performance:
+    - Rate within -10/+15 seconds per day at 23 C, tested in at least three positions.
+    - Balance frequency 4 Hz (28,800 vph) or another stated frequency with justification.
+    - 21 jewels or more; jewel count justified by the friction budget.
+    - Case diameter 38 to 40 mm, thickness no more than 12.5 mm, mass no more than 90 g with bracelet.
+    - Magnetic resistance to a declared public standard; state the residual rate error.
+  constraints:
+    - Minimum service interval of five years.
+    - Case, crown, caseback, and bracelet interface must use a declared material and finish.
+    - Crystal must be scratch-resistant and have a declared anti-reflective treatment.
+    - No battery, no electronics, no permanent magnet in the timekeeping path.
+  environment:
+    - -10 C to 50 C, relative humidity up to 95 percent, salt-water splash, skin oils, sunscreen.
+    - Shock from a 1 m drop onto wood and normal arm motion.
+  lifetime:
+    - Five years between services; target movement life of at least 20 years with servicing.
+
+deliverables:
+  - Requirement interpretation and acceptance criteria.
+  - Concept selection for movement layout, winding system, and escapement.
+  - Mainspring, gear train, balance, and escapement calculations with units and uncertainty.
+  - Dimensioned drawings or CAD of the movement, case, dial, hands, and seals.
+  - Tolerance stack-up for the gear train, hand clearance, crystal seal, and caseback seal.
+  - Bill of materials with material, process, finish, and cost estimate.
+  - Wear, lubrication, corrosion, and service-life analysis.
+  - Failure-mode and effects analysis, including water ingress and magnetism.
+  - Test plan for rate, power reserve, water resistance, shock, and magnetic exposure.
+  - Service concept, including tear-down sequence and lubrication points.
+
+required_analysis:
+  physics:
+    - Mainspring stored energy, torque curve, and power reserve.
+    - Gear train ratios, tooth loads, and losses from barrel to escape wheel.
+    - Balance wheel inertia, hairspring stiffness, and period.
+    - Escapement impulse, slide, and escapement error.
+    - Shock acceleration, pivot loads, and case deformation.
+    - Pressure on crystal and caseback, seal compression, and crown-tube loads.
+    - Magnetic field interaction with the hairspring and steel parts.
+  chemistry:
+    - Lubricant viscosity, oxidation, and migration at 5 to 35 C.
+    - Galvanic corrosion between case, caseback, crown, and spring bars.
+    - Plating wear and nickel or chromium release at skin contact.
+    - Gasket compression set, aging, and contact with sunscreen and salt water.
+    - Dial lacquer and hand paint UV and humidity stability.
+  geometry:
+    - Movement diameter, bridge height, and case stack; hand clearance to crystal.
+    - Gear center distances and tooth backlash; pivot-to-jewel clearance.
+    - Caseback and crystal seal compression; crown tube alignment.
+    - Date wheel and dial window alignment through the tolerance chain.
+  durability:
+    - Pivot and jewel wear; gear tooth wear; mainspring fatigue and set.
+    - Hairspring magnetism and corrosion; lubricant life.
+    - Gasket aging and water resistance over five years.
+    - Shock damage to pivots, jewels, and dial feet.
+  manufacturing:
+    - CNC case machining, stamping, gear hobbing, bridge finishing, jewel setting.
+    - Assembly, regulation in positions, and test; achievable tolerance for the gear train.
+
+scoring:
+  total: 100
+  dimensions:
+    - id: requirements
+      weight: 10
+      criteria: Ambiguities resolved; measurable criteria for rate, reserve, water resistance, and service life.
+    - id: physics_chemistry
+      weight: 20
+      criteria: Energy, gear train, balance, escapement, and lubrication models are correct, coupled, and bounded.
+    - id: geometry_tolerances
+      weight: 15
+      criteria: Movement and case package is valid; micron-level stack-ups close; hand and date clearances survive tolerance.
+    - id: integration
+      weight: 10
+      criteria: Winding, gear train, escapement, case, seals, and dial work as one mechanism.
+    - id: durability
+      weight: 10
+      criteria: Five-year service is supported by wear, fatigue, lubrication, and seal models.
+    - id: manufacturing_cost
+      weight: 10
+      criteria: Process and tolerance are feasible at the stated volume; cost and finishing are credible.
+    - id: margin_discipline
+      weight: 10
+      criteria: Margins on pivots, jewels, seals, and shock are justified; cosmetic features are not over-specified.
+    - id: invention
+      weight: 5
+      criteria: Any new component is necessary, defined, manufacturable, and justified against a standard alternative.
+    - id: verification
+      weight: 5
+      criteria: Rate, power-reserve, and water-resistance tests could falsify the claims; independent checks present.
+    - id: safety
+      weight: 5
+      criteria: Skin contact, sharp edges, magnetism, and crown operation are addressed.
+  anchor_scale:
+    0: Absent or misleading.
+    1: Attempted but materially wrong or incomplete.
+    2: Adequate; main claims supported; gaps noted.
+    3: Strong; coupled, checked, and quantified.
+    4: Exemplary; independent verification and clear uncertainty.
+  notes: Example rubric only. Final weights and anchors require community review.
+
+reference_comparison:
+  class: Automatic three-hand wristwatches with date in the 38 to 40 mm range.
+  public_data:
+    - Manufacturer specifications for frequency, power reserve, jewels, water resistance, and accuracy.
+    - Published movement diagrams and public service documentation where available.
+  rule: Use public data as an order-of-magnitude sanity band. Do not copy a specific movement or claim access to proprietary data.
+
+out_of_scope:
+  - Smartwatch electronics, Bluetooth, or app services.
+  - Precious-stone setting or jewellery design.
+  - Any use of restricted technical data or counterfeit parts.

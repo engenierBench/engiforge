@@ -1,0 +1,75 @@
+name: Lab feedback / participation interest
+description: Public feedback on the EngiForge draft, or a non-binding expression of interest in a future pilot.
+title: "[Lab feedback] "
+labels: ["lab-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Do not include confidential, proprietary, personal, or export-controlled information.
+        Opening this issue is not an endorsement, a partnership, or a commitment to participate.
+  - type: input
+    id: organization
+    attributes:
+      label: Laboratory or organization
+      description: Name of the lab, university, company, or "independent".
+    validations:
+      required: true
+  - type: dropdown
+    id: capacity
+    attributes:
+      label: Capacity
+      description: Are you speaking for the organization?
+      options:
+        - Speaking for the organization (authorized)
+        - Personal capacity
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: response_type
+    attributes:
+      label: Type of response
+      options:
+        - Feedback on the draft
+        - Participation interest (non-binding)
+        - Task proposal
+        - Safety or scope concern
+        - Correction
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: areas
+    attributes:
+      label: Areas of the draft this concerns
+      options:
+        - label: Motivation and task tiers
+        - label: Methodology and scoring
+        - label: Equal footing
+        - label: Scope and safety
+        - label: Example tasks and rubrics
+        - label: Roadmap
+        - label: Other
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback
+      description: Be specific. If you found a problem, describe the failure and, if possible, a fix.
+      placeholder: The weakest part of the draft is...
+    validations:
+      required: true
+  - type: input
+    id: public_contact
+    attributes:
+      label: Public contact (optional)
+      description: A role, page, or public email. Do not post a private address.
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Public disclosure
+      options:
+        - label: I understand this issue is public and contains no confidential, personal, or export-controlled information.
+          required: true
+        - label: I understand that this issue is not an endorsement or a binding commitment.
+          required: true

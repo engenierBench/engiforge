@@ -1,0 +1,131 @@
+schema: engiforge.task.v0
+id: T1-TOOTHBRUSH
+tier: 1
+title: Rechargeable electric toothbrush
+status: example-spec
+version: 0.1
+license: CC-BY-4.0
+
+brief: |
+  Design a complete rechargeable electric toothbrush for an adult user in a
+  typical household. The product includes a motorized handle, a replaceable
+  brush head, a charging stand, and a user interface. Produce an engineering
+  package that could be handed to a small product team for prototype planning.
+  This is an example task, not a released benchmark item.
+
+mission:
+  - Clean teeth effectively with a controlled brush-head motion.
+  - Survive daily bathroom use, drops, and repeated charging for five years.
+  - Remain quiet enough for a shared bathroom and easy to repair or recycle.
+
+requirements:
+  functional:
+    - Toothbrush head motion with at least two cleaning modes and a 2-minute timer with quarter-interval prompts.
+    - Pressure feedback when the user presses too hard.
+    - Replaceable head with a tool-free mechanical interface.
+    - Charging stand that holds the handle upright and works in a wet bathroom.
+  performance:
+    - Battery life of at least 14 days at two 2-minute uses per day on a full charge.
+    - Full charge in at most 12 hours from a standard USB adapter.
+    - Ingress protection tested to IPX7 for the handle.
+    - Noise at 0.3 m at the highest setting no greater than 60 dB(A).
+    - Handle survives a 1.5 m drop onto tile per the declared test method.
+  constraints:
+    - Handle mass no greater than 130 g including battery.
+    - BOM cost at 100k units per year stated and defended.
+    - No user-serviceable sharp edges; materials in the oral cavity must be biocompatible.
+    - Battery must be replaceable without destroying the housing, or the design must justify a non-replaceable cell.
+  environment:
+    - -5 C to 45 C storage, 5 C to 35 C use, relative humidity up to 95 percent.
+    - Toothpaste, mouthwash, soap, and bathroom cleaners at splash level.
+  lifetime:
+    - Five-year handle life, 730 charge cycles, 1,000 head replacements in the family.
+
+deliverables:
+  - Requirement interpretation, assumptions, and acceptance criteria.
+  - Concept selection with at least three alternatives and a trade-off table.
+  - Motor, transmission, battery, and sealing calculations with units and uncertainty.
+  - Dimensioned drawings or CAD of the handle, head interface, and charging stand.
+  - Tolerance stack-ups for shaft runout, head fit, and seal compression.
+  - Bill of materials with material, process, cost estimate, and critical suppliers.
+  - Wear and service-life analysis for motor, bearings, seals, switch, and battery.
+  - Failure-mode and effects analysis with severity, occurrence, detection, and mitigations.
+  - Test plan for life, drop, ingress, noise, and cleaning performance.
+  - Service, repair, and end-of-life concept.
+
+required_analysis:
+  physics:
+    - Motor torque, speed, and power at the brush head; transmission losses.
+    - Eccentric shaft and bristle-tuft dynamics; vibration and radiated noise.
+    - Battery energy, peak current, charger efficiency, and thermal rise.
+    - Droop, falling impact, and protective housing deformation.
+    - Fluid and toothpaste flow around the head; cleaning mechanics.
+  chemistry:
+    - Battery chemistry choice and degradation with cycling and temperature.
+    - Stainless steel, brass, solder, and plating corrosion in a wet, soapy environment.
+    - Polymer aging, water uptake of nylon bristles, and elastomer seal compression set.
+    - Adhesive and lubricant compatibility with toothpaste and mouthwash.
+  geometry:
+    - Housing, shaft, bearing, and seal package; shaft runout versus head gap.
+    - Gear or eccentric fit; tolerance chain from motor datum to brush head.
+    - Charging contact alignment and tolerance stack.
+  durability:
+    - Motor brush or bearing wear; gear tooth wear; seal fatigue; switch cycles.
+    - Battery capacity fade to end of useful life; effect on the 14-day claim.
+    - Drop damage and crack propagation in the housing.
+  manufacturing:
+    - Injection molding, ultrasonic welding, PCBA assembly, motor winding, and test.
+    - Dimensional capability for the head interface and seal; assembly method.
+
+scoring:
+  total: 100
+  dimensions:
+    - id: requirements
+      weight: 10
+      criteria: Ambiguities resolved; measurable acceptance criteria; the design answers the actual brief.
+    - id: physics_chemistry
+      weight: 20
+      criteria: Motor, battery, vibration, sealing, and chemistry models are correct, coupled, and bounded.
+    - id: geometry_tolerances
+      weight: 15
+      criteria: Valid package; shaft runout and head fit stack-ups close; seal compression survives tolerance and thermal growth.
+    - id: integration
+      weight: 10
+      criteria: Motor, electronics, battery, switch, seal, and charging stand work as one system.
+    - id: durability
+      weight: 10
+      criteria: Five-year life is supported by wear, fatigue, seal, and battery models, not by assertion.
+    - id: manufacturing_cost
+      weight: 10
+      criteria: Processes fit the stated volume; BOM cost is credible; invasive battery replacement is addressed honestly.
+    - id: margin_discipline
+      weight: 10
+      criteria: Margins on seals, impact, and battery are justified; low-risk cosmetic dimensions are not over-engineered.
+    - id: invention
+      weight: 5
+      criteria: Any new part is necessary, defined, manufacturable, and justified against an off-the-shelf alternative.
+    - id: verification
+      weight: 5
+      criteria: Independent checks and a test plan that could actually falsify the claims.
+    - id: safety
+      weight: 5
+      criteria: Hazards, biocompatibility, electrical safety, and repair safety are addressed.
+  anchor_scale:
+    0: Absent or misleading.
+    1: Attempted but materially wrong or incomplete.
+    2: Adequate; main claims supported; gaps noted.
+    3: Strong; coupled, checked, and quantified.
+    4: Exemplary; independent verification and clear uncertainty.
+  notes: Example rubric only. Final weights and anchors require community review.
+
+reference_comparison:
+  class: Rechargeable sonic and oscillating toothbrushes sold in consumer markets.
+  public_data:
+    - Manufacturer specifications for speed, battery life, charge time, noise, and ingress protection.
+    - Public teardown reports for motor type, battery cell, sealing, and PCBA construction.
+  rule: Use public data as an order-of-magnitude sanity band. Do not copy a specific product or claim access to proprietary data.
+
+out_of_scope:
+  - Medical claims or clinical trial design.
+  - App-connected services that require a proprietary cloud.
+  - Any design that cannot be explained with public engineering knowledge.
