@@ -67,8 +67,8 @@ This is a draft for public discussion. Task lists, weights, budgets, and scoring
 
 Feedback is welcome through GitHub issues, including the "Lab feedback / participation interest" template. A participation expression of interest is not an endorsement and creates no obligation.
 
-Maintainer: [AUTHOR_NAME]  
-Contact: [CONTACT_EMAIL]
+Maintainer: Romeo, Independent AI Researcher  
+Contact: alegsey3535@gmail.com
 
 ## License
 

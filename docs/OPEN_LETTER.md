@@ -10,5 +10,5 @@ The most useful early feedback is specific: a task that is badly posed, a scorin
 
 Comments can be opened as issues in this repository. Do not send confidential or export-controlled material.
 
-[AUTHOR_NAME]  
-[CONTACT_EMAIL]
+Romeo, Independent AI Researcher  
+alegsey3535@gmail.com
